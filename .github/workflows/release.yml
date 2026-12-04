@@ -36,14 +36,10 @@ jobs:
       - name: Package kext and checksum
         id: package
         run: |
-          REF_NAME="${GITHUB_REF_NAME}"
-          if [[ "${GITHUB_REF}" != refs/tags/* ]]; then
-            REF_NAME="main"
-          fi
-          ARCHIVE_NAME="RealtekBluetoothFirmware-${REF_NAME}-macOS-x86_64.zip"
+          ARCHIVE_NAME="RealtekBluetoothFirmware-${{ github.ref_name }}-macOS-x86_64.zip"
           CHECKSUM_NAME="${ARCHIVE_NAME}.sha256"
-          ditto -c -k --sequesterRsrc --keepParent RealtekBluetoothFirmware.kext "${ARCHIVE_NAME}"
-          shasum -a 256 "${ARCHIVE_NAME}" > "${CHECKSUM_NAME}"
+          ditto -c -k --sequesterRsrc --keepParent RealtekBluetoothFirmware.kext "RealtekBluetoothFirmware-${{ github.ref_name }}-macOS-x86_64.zip"
+          shasum -a 256 "RealtekBluetoothFirmware-${{ github.ref_name }}-macOS-x86_64.zip" > "${CHECKSUM_NAME}"
           echo "archive=${ARCHIVE_NAME}" >> "${GITHUB_OUTPUT}"
           echo "checksum=${CHECKSUM_NAME}" >> "${GITHUB_OUTPUT}"
 
